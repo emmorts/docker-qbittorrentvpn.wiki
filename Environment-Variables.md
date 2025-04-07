@@ -142,6 +142,29 @@ This page provides detailed documentation for all environment variables supporte
 - **Example**: `HEALTH_CHECK_AMOUNT=3`
 - **Notes**: Higher values provide more reliable checks but increase overhead
 
+### VPN_QUALITY_CHECK_DISABLE
+- **Purpose**: Completely disable VPN quality monitoring
+- **Default**: `no`
+- **Valid Values**: `yes`, `no`, `true`, `false`, `1`, `0`
+- **Required**: No
+- **Example**: `VPN_QUALITY_CHECK_DISABLE=yes`
+- **Notes**: Set to `yes` if you prefer to use only the basic health checks
+
+### VPN_QUALITY_CHECK_INTERVAL
+- **Purpose**: Time between VPN quality checks (seconds)
+- **Default**: `3600`
+- **Required**: No
+- **Example**: `VPN_QUALITY_CHECK_INTERVAL=7200`
+- **Notes**: Controls how frequently the container performs detailed VPN quality assessments
+
+### VPN_QUALITY_CHECK_SPEED
+- **Purpose**: Enable throughput testing in quality checks
+- **Default**: `no`
+- **Valid Values**: `yes`, `no`, `true`, `false`, `1`, `0`
+- **Required**: No
+- **Example**: `VPN_QUALITY_CHECK_SPEED=yes`
+- **Notes**: When enabled, performs a small download test to measure VPN bandwidth
+
 ### RESTART_CONTAINER
 - **Purpose**: Controls automatic restart on network failure
 - **Default**: `yes`
@@ -192,6 +215,8 @@ PUID=1000
 PGID=1000
 HEALTH_CHECK_INTERVAL=60
 HEALTH_CHECK_AMOUNT=3
+VPN_QUALITY_CHECK_INTERVAL=1800
+VPN_QUALITY_CHECK_SPEED=yes
 ADDITIONAL_PORTS=9117,8112
 ENABLE_SSL=no
 LEGACY_IPTABLES=yes
